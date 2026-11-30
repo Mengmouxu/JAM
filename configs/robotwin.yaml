@@ -1,0 +1,110 @@
+defaults:
+- common
+- model: base
+- _self_
+output_dir: outputs/robotwin_command_delta_base
+data:
+  action_space: world_ee_pose_quat
+  root: ${oc.env:JAM_ROBOTWIN_DATA,datasets/robotwin/rgb}
+  adapter: robotwin
+  tasks: null
+  subsets:
+  - aloha-agilex_clean_50
+  - aloha-agilex_randomized_500
+  instruction_key: seen
+  instruction_variant: random
+  sources:
+  - name: robotwin_clean
+    adapter: robotwin
+    subsets:
+    - aloha-agilex_clean_50
+    weight: 0.5
+    camera_keys:
+    - head_camera
+    - left_camera
+    - right_camera
+    camera_role_ids:
+    - 0
+    - 1
+    - 2
+    native_fps: 16.666666666666668
+    sample_stride: 2
+    action_stride: 1
+    sequence_length: 16
+    action_horizon: ${action_head.action_chunk_size}
+    image_size: ${image_size}
+    action_dim: ${model.action_dim}
+    action_entity_dim: ${model.action_entity_dim}
+    action_fps: 50.0
+    prediction_horizon: 8
+  - name: robotwin_random
+    adapter: robotwin
+    subsets:
+    - aloha-agilex_randomized_500
+    weight: 0.5
+    camera_keys:
+    - head_camera
+    - left_camera
+    - right_camera
+    camera_role_ids:
+    - 0
+    - 1
+    - 2
+    native_fps: 16.666666666666668
+    sample_stride: 2
+    action_stride: 1
+    sequence_length: 16
+    action_horizon: ${action_head.action_chunk_size}
+    image_size: ${image_size}
+    action_dim: ${model.action_dim}
+    action_entity_dim: ${model.action_entity_dim}
+    action_fps: 50.0
+    prediction_horizon: 8
+  validation_episodes_per_task: 2
+  validation_seed: 43
+  validation_enabled: false
+  controls_root: ${oc.env:JAM_ROBOTWIN_CONTROLS,datasets/robotwin/controls}
+  quality_report: ${data.root}/_metadata/action_quality.json
+loss:
+  world_transition: 1.0
+  policy_transition: 1.0
+  action: 64.0
+  motion_alignment: 1.0
+  state_visreg: 2.0
+  difference_visreg: 4.0
+  gripper_weight: 0.1
+  current_pose: 6.0
+model:
+  action_dim: 16
+  action_entity_dim: 8
+aggregator:
+  max_num_views: 3
+vision_backbone:
+  microbatch_size: 128
+  finetune_last_layers: 8
+action_head:
+  target_representation: command_delta
+  last_action: true
+  future_condition: state_hidden_text
+  attention_mode: bidirectional
+  normalization:
+    clip: 0.0
+    eps: 1.0e-06
+    mode: quantile
+    std_floor: 0.01
+  rotation_loss_weight: 0.5
+  loss_type: mse
+  action_chunk_size: 24
+action_history:
+  replan_steps: 24
+  dropout: 0.0
+  position_noise_std: 0.001
+  rotation_noise_std: 0.0017453292519943296
+train:
+  epochs: 200
+  steps_per_epoch: 1000
+  checkpoint_every: 20
+  devices: 8
+  batch_size: 8
+motion_alignment:
+  stride: 4

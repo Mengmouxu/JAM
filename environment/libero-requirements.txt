@@ -1,0 +1,16 @@
+# Add the native LIBERO/OSMesa runtime to the pinned JAM model environment.
+robosuite==1.4.0
+mujoco==3.3.2
+bddl==1.0.1
+gym==0.25.2
+PyOpenGL==3.1.10
+glfw==2.10.2
+numba==0.66.0
+llvmlite==0.48.0
+easydict==1.13
+cloudpickle==3.1.2
+future==1.0.0
+etils==1.14.0
+absl-py==2.5.0
+termcolor==2.4.0
+matplotlib==3.10.8

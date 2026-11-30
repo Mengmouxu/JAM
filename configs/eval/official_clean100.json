@@ -1,0 +1,23 @@
+{
+  "schema_version": 1,
+  "profile": "reference",
+  "protocol_id": "jam-official-demo_clean-seed0-reference3-v1-planner-safe-v5",
+  "suite": "demo_clean",
+  "selection_id": "robotwin-official-demo_clean-seed0-native-v1",
+  "evaluation_seed": 0,
+  "candidate_start": 100000,
+  "weights": "EMA",
+  "amp": "off",
+  "context_frames": 12,
+  "plan_horizon": 24,
+  "replan_steps": 24,
+  "model_seed": 42,
+  "instruction": "frozen_seen",
+  "step_budget": "reference",
+  "planner_reset_version": "curobo-model-planner-isolation-v5",
+  "update_best_version": "curobo-newton-update-best-snapshot-v1",
+  "cost_reset_version": "curobo-finetune-bound-cost-warmup-restore-v1",
+  "lbfgs_kernel_version": "curobo-v078-lbfgs-warp-reduction-pr708-v2",
+  "tasks": 50,
+  "episodes_per_task": 100
+}

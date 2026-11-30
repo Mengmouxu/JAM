@@ -1,0 +1,10 @@
+recursive-include data_processing *.py
+include eval/robotwin/requirements.txt
+
+include requirements.txt
+include examples/rollout.sh
+exclude AGENTS.md
+recursive-include environment *.yaml *.txt *.patch *.sh *.py
+recursive-include assets *.png *.webp
+recursive-include manifests *.json
+recursive-include docs *.md *.png

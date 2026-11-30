@@ -1,0 +1,11 @@
+name: jam
+channels:
+  - conda-forge
+  - nodefaults
+dependencies:
+  - python=3.11.15
+  - pip>=25.3
+  - mesalib=25.0.5=h57bcd07_2
+  - pip:
+      - --extra-index-url https://download.pytorch.org/whl/cu124
+      - -r ../requirements.txt

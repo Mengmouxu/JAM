@@ -1,0 +1,54 @@
+defaults:
+- common
+- model: small
+- _self_
+data:
+  action_space: osc_command
+  root: ${oc.env:JAM_LIBERO_DATA,datasets/LIBERO-fastwam}
+  adapter: libero
+  suites:
+  - libero_spatial_no_noops_lerobot
+  - libero_object_no_noops_lerobot
+  - libero_goal_no_noops_lerobot
+  - libero_10_no_noops_lerobot
+  sources:
+  - name: libero_20hz_dual
+    adapter: libero
+    weight: 1.0
+    camera_keys:
+    - image
+    - wrist_image
+    camera_role_ids:
+    - 0
+    - 1
+    native_fps: 20.0
+    sample_stride: 2
+    action_stride: 1
+    sequence_length: 16
+    action_horizon: 8
+    image_size: 224
+    action_dim: 7
+  validation_episodes_per_task: 2
+  validation_seed: 43
+  frame_cache:
+    mode: auto
+    path: ${data.root}/_fastwam_frame_cache
+    timeout_seconds: 86400
+  validation_enabled: false
+model:
+  action_dim: 7
+  action_entity_dim: 7
+output_dir: outputs/libero
+predictor:
+  depth: 6
+  heads: 16
+  dim_head: 64
+  mlp_dim: 4096
+action_head:
+  attention_mode: bidirectional
+train:
+  devices: 4
+  batch_size: 16
+  epochs: 40
+  steps_per_epoch: 400
+  checkpoint_every: 20

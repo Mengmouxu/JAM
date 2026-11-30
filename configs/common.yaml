@@ -1,0 +1,112 @@
+seed: 42
+output_dir: outputs/libero
+resume: null
+image_size: 224
+reference_fps: 20.0
+vision_backbone:
+  local_files_only: true
+  attn_implementation: sdpa
+  microbatch_size: 256
+aggregator:
+  max_num_views: 2
+instruction_conditioner:
+  name_or_path: ${oc.env:JAM_TEXT_MODEL,google/siglip-base-patch16-224}
+  local_files_only: true
+  max_length: 64
+predictor:
+  physical_time: true
+  depth: 12
+  dropout: 0.1
+  qk_rms_norm_self: true
+  qk_rms_norm_cross: true
+  qk_rms_norm_eps: 1.0e-06
+  condition_dropout: 0.1
+action_head:
+  type: deterministic
+  action_chunk_size: 8
+  depth: 4
+  mlp_ratio: 2.0
+  dropout: 0.0
+  time_dim: 64
+  adaln_gate_bias: 0.1
+  output_init_std: 0.001
+  qk_rms_norm: true
+  qk_rms_norm_eps: 1.0e-06
+  normalization:
+    clip: 5.0
+    eps: 1.0e-06
+    mode: minmax
+  attention_mode: causal
+  loss_type: mse
+motion_alignment:
+  rgb_readout:
+    hidden_dim: 256
+    max_pairs: 8
+    lr: 0.001
+transition_loss:
+  type: velocity
+  reference_dt: 0.1
+loss:
+  world_transition: 1.0
+  policy_transition: 1.0
+  action: 1.0
+  motion_alignment: 1.0
+  state_visreg: 2.0
+  difference_visreg: 4.0
+  gripper_weight: 0.1
+distribution_regularizer:
+  type: visreg
+  ddp_gather: true
+  max_pool_size: 256
+  num_proj: 2048
+  num_subspaces: 16
+  init_mode: orthogonal_frozen
+  subspace_chunk_size: 1
+  center_weight: 1.0
+  scale_weight: 1.0
+  shape_weight: 0.75
+  eps: 1.0e-06
+train:
+  cpu_threads: 4
+  cudnn_benchmark: true
+  compile_encoder: true
+  compile_predictor_action_head: false
+  find_unused_parameters: true
+  broadcast_buffers: true
+  context_length: 12
+  freeze_encoder_steps: 1000
+  steps_per_epoch: 400
+  epochs: 40
+  batch_size: 8
+  devices: 8
+  precision: bf16-mixed
+  workers: 6
+  validation_workers: 0
+  prefetch_factor: 2
+  validation_windows: 80
+  checkpoint_every: 10
+optimizer:
+  lr: 0.0001
+  encoder_lr: 5.0e-05
+  weight_decay: 0.01
+  betas:
+  - 0.9
+  - 0.999
+  eps: 1.0e-08
+  warmup_steps: 500
+  eta_min: 1.0e-06
+  model_max_norm: 1.0
+  action_max_norm: 1.0
+ema:
+  decay: 0.999
+logging:
+  every_n_steps: 50
+  gradient_every_n_steps: 0
+  wandb_project: null
+  wandb_run_id: null
+  detailed_metrics: false
+  reconstruction_every_n_epochs: 1
+hydra:
+  run:
+    dir: .
+  output_subdir: null

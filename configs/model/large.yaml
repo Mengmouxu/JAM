@@ -1,0 +1,19 @@
+# @package _global_
+model:
+  embed_dim: 1024
+vision_backbone:
+  name_or_path: ${oc.env:JAM_DINO_MODEL,facebook/dinov3-vitl16-pretrain-lvd1689m}
+  finetune_last_layers: 2
+aggregator:
+  hidden_dim: 4096
+predictor:
+  heads: 22
+  dim_head: 64
+  mlp_dim: 5632
+action_head:
+  hidden_dim: 1024
+  heads: 16
+motion_alignment:
+  hidden_dim: 1408
+distribution_regularizer:
+  subspace_dim: 64

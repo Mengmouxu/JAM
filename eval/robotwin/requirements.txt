@@ -1,0 +1,22 @@
+# RoboTwin c3ddfa8 and CuRobo v0.7.8 additions to the shared JAM requirements.
+sapien==3.0.0b1
+mplib==0.2.1
+gymnasium==0.29.1
+transforms3d==0.4.2
+trimesh==4.4.3
+open3d==0.18.0
+warp-lang==1.12.0
+toppra==0.6.3
+numpy-quaternion==2024.0.13
+yourdfpy==0.0.56
+scikit-image==0.21.0
+PyWavelets==1.8.0
+tifffile==2024.9.20
+importlib-resources==7.1.0
+pybind11==2.13.6
+Cython==3.0.12
+# SAPIEN 3.0.0b1 imports pkg_resources.
+setuptools==79.0.1
+setuptools-scm==10.3.4
+wheel==0.47.0
+ninja==1.13.2

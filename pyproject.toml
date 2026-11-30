@@ -1,0 +1,73 @@
+[build-system]
+requires = ["setuptools>=77", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "jam"
+version = "0.5.0"
+description = "A Joint-Embedding Predictive Action Model for Visual Robot Control"
+readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE", "docs/THIRD_PARTY.md"]
+requires-python = ">=3.11,<3.12"
+dynamic = ["dependencies"]
+
+[project.optional-dependencies]
+wandb = ["wandb>=0.19,<1"]
+
+[project.scripts]
+jam-train = "train:main"
+jam-eval-libero = "eval.libero.eval_manager:main"
+jam-eval-robotwin = "eval.robotwin.case_eval:main"
+jam-prepare-robotwin = "data_processing.robotwin_data:main"
+
+[tool.setuptools]
+py-modules = ["train"]
+include-package-data = false
+
+[tool.setuptools.dynamic]
+dependencies = {file = ["requirements.txt"]}
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["jam", "jam.*", "eval", "eval.*", "configs", "configs.*", "data_processing", "data_processing.*", "manifests", "environment"]
+exclude = ["archive*", "experiments*", "research*", "old_code*", "datasets*", "third_party*", "paper*", "build*", "dist*", "docs*", "tests*"]
+namespaces = true
+
+# load_config and the Hydra training entry point both resolve ../configs.
+[tool.setuptools.package-data]
+configs = ["*.yaml", "model/*.yaml", "eval/*.json"]
+"eval.robotwin" = ["requirements.txt"]
+manifests = ["*.json"]
+environment = ["*.yaml", "*.txt", "*.patch", "*.sh"]
+
+[tool.setuptools.data-files]
+"share/jam" = ["README.md", "LICENSE", "requirements.txt"]
+"share/jam/assets" = ["assets/teaser.webp", "assets/robotwin-rollout.webp"]
+"share/jam/examples" = ["examples/rollout.sh"]
+"share/jam/eval/robotwin" = ["eval/robotwin/requirements.txt"]
+"share/jam/manifests" = ["manifests/robotwin-assets.json", "manifests/official-asset-download.json"]
+"share/jam/environment" = [
+    "environment/download_backbones.py",
+    "environment/export_checkpoint.py",
+    "environment/download_robotwin_assets.py",
+    "environment/install_curobo.sh",
+    "environment/libero-requirements.txt",
+    "environment/robotwin-task-init.patch",
+    "environment/setup_libero.sh",
+    "environment/setup_robotwin.py",
+    "environment/setup_robotwin.sh",
+    "environment/stage_render_libraries.py",
+    "environment/checkout_source.sh",
+    "environment/train.yaml",
+]
+"share/jam/docs" = [
+    "docs/setup.md",
+    "docs/training.md",
+    "docs/data.md",
+    "docs/evaluation.md",
+    "docs/THIRD_PARTY.md",
+]
+
+
+"share/jam/docs/model" = ["docs/model/README.md", "docs/model/architecture.png"]
