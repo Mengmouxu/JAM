@@ -2,7 +2,7 @@
 
 This repository contains the official PyTorch implementation of JAM.
 
-[Project page](https://mengmouxu.github.io/Jam/) · [Pretrained models](#2-pretrained-models) · [Inference](#3-inference) · [Training](#4-training) · [Evaluation](#5-benchmark-evaluation) · [Citation](#citation)
+[Paper (PDF)](https://raw.githubusercontent.com/Mengmouxu/JAM/main/docs/JAM.pdf) · [Project page](https://mengmouxu.github.io/Jam/) · [Pretrained models](#2-pretrained-models) · [Inference](#3-inference) · [Training](#4-training) · [Evaluation](#5-benchmark-evaluation) · [Citation](#citation)
 
 <p align="center">
   <img src="assets/teaser.webp" width="100%" alt="JAM uses multi-view observations to learn visual dynamics and predict robot actions.">
