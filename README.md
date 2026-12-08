@@ -2,7 +2,7 @@
 
 This repository contains the official PyTorch implementation of JAM.
 
-[Paper (PDF)](https://github.com/Mengmouxu/JAM/blob/main/docs/JAM.pdf) · [Project page](https://mengmouxu.github.io/Jam/) · [Pretrained models](#2-pretrained-models) · [Inference](#3-inference) · [Training](#4-training) · [Evaluation](#5-benchmark-evaluation) · [Citation](#citation)
+[Paper (PDF)](https://arxiv.org/pdf/2612.10944) · [Project page](https://mengmouxu.github.io/Jam/) · [Pretrained models](#2-pretrained-models) · [Inference](#3-inference) · [Training](#4-training) · [Evaluation](#5-benchmark-evaluation) · [Citation](#citation)
 
 <p align="center">
   <img src="assets/teaser.webp" width="100%" alt="JAM uses multi-view observations to learn visual dynamics and predict robot actions.">
@@ -142,11 +142,14 @@ Each run writes `summary.json` in its output directory and saves per-trial recor
 ## Citation
 
 ```bibtex
-@misc{meng2026jam,
-  title  = {{JAM}: A Joint-Embedding Predictive Action Model for Visual Robot Control},
-  author = {Meng, Yanxu and Yan, Yibin and Zhang, Ya and Xie, Weidi},
-  year   = {2026},
-  url    = {https://mengmouxu.github.io/Jam/}
+@misc{meng2026jamjointembeddingpredictiveaction,
+      title={JAM: A Joint-Embedding Predictive Action Model for Visual Robot Control}, 
+      author={Yanxu Meng and Yibin Yan and Ya Zhang and Weidi Xie},
+      year={2026},
+      eprint={2612.10944},
+      archivePrefix={arXiv},
+      primaryClass={cs.RO},
+      url={https://arxiv.org/abs/2612.10944}, 
 }
 ```
 
